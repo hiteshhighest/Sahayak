@@ -6,7 +6,7 @@ an editable Nepali formal-letter draft.
 
 Checklists are starting points, not official instructions. Requirements vary and
 can change; confirm documents, fees, and procedures with the relevant office.
-AI-generated letters can be inaccurate and are not legal advice.
+AI-generated letters can be inaccurate and are not legal advice. Use them for drafts only.
 
 ## Run locally
 
@@ -58,4 +58,3 @@ abuse protection in the hosting layer and set appropriate Gemini API quotas.
 | `GEMINI_FALLBACK_MODEL` | No | Model used for retryable primary-model errors |
 | `FLASK_DEBUG` | No | Set to `1` for local development only |
 
-Keep `.env` local. Do not commit credentials or expose them in static assets.
