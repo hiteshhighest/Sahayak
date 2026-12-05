@@ -1,1 +1,158 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f5f7"><title>Sahayak — Official tasks, made clearer</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"></head><body><div class="desktop"><div class="menubar"><b>● &nbsp;Sahayak</b><span>File</span><span>Tools</span><span>Help</span><span class="right">Nepal · NP &nbsp; <i id="clock"></i></span></div><header><a class="brand" href="#"><i>स</i><span>Sahayak<small>EVERYDAY, MADE CLEARER</small></span></a><nav><a href="#explore">Explore</a><a href="#how">How it works</a><a href="#about">About</a></nav><a class="navbutton" href="#explore">Get started ↗</a></header><main><section class="hero"><div><div class="eyebrow"><i></i> YOUR GUIDE TO OFFICIAL TASKS IN NEPAL</div><h1>Less guesswork.<br><span>More peace of mind.</span></h1><p>Know what to bring, where to go, and how to get started. One clear step at a time.</p><div class="actions"><a class="primary" href="#explore">Explore tasks　↓</a><a class="subtle" href="#letter">Draft a formal letter ↗</a></div><div class="trust">● ● ●　 Made for everyday life in Nepal</div></div><div class="art"><div class="glow"></div><div class="mock"><div class="mockbar"><span>● ● ●</span> YOUR NEXT STEP <b>•••</b></div><div class="mockbody"><small>GETTING READY FOR</small><h3>Driving licence renewal</h3><div class="proglabel">You're prepared <b>2 of 4</b></div><div class="progress"><i></i></div><div class="check">🟢　Original driving licence <b>✓</b></div><div class="check">🟢　Citizenship certificate <b>✓</b></div><div class="check">◯　Passport-size photos</div><div class="check">◯　Medical report, if requested</div><div class="ready">✦　Your checklist is ready</div></div></div><div class="float">✦　<b>A little more prepared.</b><br>　　 One task at a time.</div></div></section><section class="stepsline"><span><b>01</b> Pick your task</span><i></i><span><b>02</b> See what to bring</span><i></i><span><b>03</b> Take the next step</span><small>A calmer start to the paperwork.</small></section><section id="explore" class="explore"><div class="sectionhead"><div><div class="eyebrow muted">A GOOD PLACE TO BEGIN</div><h2>What are you taking care of?</h2><p>Find a task and get a practical checklist for your visit.</p></div><label class="search">⌕ <input id="search" placeholder="Search a task..."></label></div><div class="filters"><button class="active" data-filter="all">All tasks</button>{% for c in ['Transport','Civil documents','Travel','Court preparation','Local services','Tax'] %}<button data-filter="{{ c }}">{{ c }}</button>{% endfor %}</div><div class="cards">{% for t in tasks %}<article class="card" data-cat="{{ t.category }}" data-search="{{ (t.title ~ ' ' ~ t.agency ~ ' ' ~ t.category)|lower }}" onclick="openTask('{{ t.id }}')"><div class="cardtop"><i>{{ ['↗','▤','✈','§','⌂','₨'][loop.index0] }}</i><span>↗</span></div><small>{{ t.category|upper }}</small><h3>{{ t.title }}</h3><p>{{ t.agency }}</p><div class="cardfoot">View checklist <span>→</span></div></article>{% endfor %}</div></section><section id="letter" class="letter"><div class="lettercopy"><div class="eyebrow">WORDS, WHEN YOU NEED THEM</div><h2>A respectful letter.<br>Ready for your edits.</h2><p>Start with the details you know. Gemini can help shape them into a formal Nepali letter draft.</p><small>✦ &nbsp;Your facts stay yours. Review every detail before using.</small></div><div class="form"><div class="formtop"><b>✎ &nbsp; Letter draft assistant</b><small>✦ GEMINI</small></div><label>Who is the letter for?<input id="recipient" placeholder="e.g. The Chief District Officer"></label><label>What is it about?<input id="subject" placeholder="e.g. Request for a hearing date"></label><label>Tell us the facts<textarea id="facts" rows="3" placeholder="Relevant dates, what happened, and what you are requesting..."></textarea></label><div class="twocol"><label>Your name<input id="name" placeholder="Full name"></label><label>Case reference · optional<input id="case" placeholder="Reference number"></label></div><button id="generate" onclick="generateDraft()">Generate my draft　✦</button><div id="result" hidden></div><footer>AI drafts can be inaccurate. Verify details and seek legal advice for significant matters.</footer></div></section><section class="how" id="how"><div><div class="eyebrow muted">SIMPLE BY DESIGN</div><h2>From “where do I start?”<br>to “I’ve got this.”</h2></div><div><b>01　Choose your task</b><p>Find a common service or official process.</p><b>02　Get your checklist</b><p>See what to bring and where to begin.</p><b>03　Move forward</b><p>Arrive more prepared, with fewer surprises.</p></div></section><aside id="about">ⓘ　 <span><b>A helpful starting point, not an official source.</b><br>Requirements vary by location and change over time. Confirm documents, fees, and procedures with the relevant government office.</span></aside></main><footer class="sitefoot"><a class="brand" href="#"><i>स</i><span>Sahayak<small>EVERYDAY, MADE CLEARER</small></span></a><span>Made with care for Nepal 🇳🇵</span><span>© 2026 Sahayak</span></footer></div><div id="modal" class="modal" onclick="if(event.target===this)closeTask()"><div class="panel"><button class="close" onclick="closeTask()">×</button><div id="modalbody"></div></div></div><script>window.TASKS={{ tasks|tojson }};</script><script src="/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f6f7">
+    <meta name="description" content="Clear, practical checklists for common government services in Nepal. Know what to bring and where to begin.">
+    <title>Sahayak — Nepal service guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Sahayak home">
+        <span class="brand-mark" aria-hidden="true">स</span>
+        <span class="brand-name">Sahayak<span>Service guide for Nepal</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#explore">Find a service</a>
+        <a href="#letter">Write a letter</a>
+        <a href="#about">About this guide</a>
+      </nav>
+      <a class="header-cta" href="#explore">Browse services</a>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="location-note">Common government services in Nepal</p>
+          <h1 id="hero-title">Get ready before<br>you visit the office.</h1>
+          <p class="hero-description">Clear checklists show what to bring, where to go, and what to confirm before your visit.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#explore">Browse service checklists</a>
+            <a class="text-link" href="#how">How it works</a>
+          </div>
+          <p class="hero-footnote">No account needed. Start with the service you need.</p>
+        </div>
+        <div class="service-preview" aria-label="Example service checklist for renewing a driving licence">
+          <div class="preview-header"><span>Example checklist</span><span class="preview-category">Transport</span></div>
+          <div class="preview-heading">
+            <h2>Renew a driving licence</h2>
+            <p>Department of Transport Management</p>
+          </div>
+          <div class="preview-list">
+            <p class="preview-caption">You may need</p>
+            <ul>
+              <li>Original driving licence</li>
+              <li>Citizenship certificate, original and copy</li>
+              <li>Recent passport-size photos</li>
+            </ul>
+          </div>
+          <div class="preview-footer"><span>Plan for a half day</span><a href="#explore">See all checklists</a></div>
+          <p class="preview-disclaimer">Requirements can vary. Confirm with your local office.</p>
+        </div>
+      </section>
+
+      <section class="how-strip" id="how" aria-label="How the guide works">
+        <p><span>1</span> Find a service</p>
+        <span class="strip-rule" aria-hidden="true"></span>
+        <p><span>2</span> Review what to bring</p>
+        <span class="strip-rule" aria-hidden="true"></span>
+        <p><span>3</span> Confirm with the office</p>
+      </section>
+
+      <section class="services section-wrap" id="explore" aria-labelledby="services-title">
+        <div class="section-intro">
+          <div>
+            <h2 id="services-title">Browse services</h2>
+            <p class="section-description">Choose a service to see a practical list of documents and first steps.</p>
+          </div>
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Search services</span>
+            <input id="search" type="search" placeholder="Search services" autocomplete="off">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+        </div>
+        <div class="filter-row">
+          <div class="filters" role="group" aria-label="Filter services by category">
+            <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">All services</button>
+            {% for category in ['Transport', 'Civil documents', 'Travel', 'Court preparation', 'Local services', 'Tax'] %}
+            <button type="button" class="filter-button" data-filter="{{ category }}" aria-pressed="false">{{ category }}</button>
+            {% endfor %}
+          </div>
+          <span class="result-count" id="result-count" aria-live="polite">{{ tasks|length }} services</span>
+        </div>
+        <div class="service-grid" id="service-grid">
+          {% for task in tasks %}
+          <article class="service-card" data-cat="{{ task.category }}" data-search="{{ (task.title ~ ' ' ~ task.agency ~ ' ' ~ task.category)|lower }}">
+            <div class="service-card-top">
+              <span class="service-category">{{ task.category }}</span>
+            </div>
+            <h3>{{ task.title }}</h3>
+            <p>{{ task.agency }}</p>
+            <button class="service-link" type="button" data-task-id="{{ task.id }}" aria-label="View checklist: {{ task.title }}">
+              <span>View checklist</span><span aria-hidden="true"></span>
+            </button>
+          </article>
+          {% endfor %}
+        </div>
+        <p class="empty-state" id="empty-state" hidden>No services match that search. Try another word or choose a different category.</p>
+      </section>
+
+      <section class="letter-section" id="letter" aria-labelledby="letter-title">
+        <div class="letter-intro">
+          <h2 id="letter-title">Write a formal letter</h2>
+          <p>Enter the details you know to prepare an editable Nepali draft. Review every line and make sure it reflects your situation.</p>
+          <div class="letter-promise">Your details are sent to the letter service to prepare your draft.</div>
+        </div>
+        <form class="letter-form" id="draft-form">
+          <div class="form-heading">
+            <div><span class="form-mark" aria-hidden="true">ले</span><div><h3>Letter details</h3><p>Your draft will be in Nepali.</p></div></div>
+          </div>
+          <label for="recipient">Who is the letter for? <span>Required</span></label>
+          <input id="recipient" name="recipient" maxlength="200" placeholder="e.g. The Chief District Officer" required>
+          <label for="subject">What is it about? <span>Required</span></label>
+          <input id="subject" name="subject" maxlength="200" placeholder="e.g. Request for a citizenship copy" required>
+          <label for="facts">What should the office know? <span>Required</span></label>
+          <textarea id="facts" name="facts" rows="4" maxlength="4000" placeholder="Share relevant dates, what happened, and what you are requesting." required></textarea>
+          <div class="form-columns">
+            <div><label for="name">Your name <span>Required</span></label><input id="name" name="name" maxlength="200" autocomplete="name" placeholder="Full name" required></div>
+            <div><label for="case">Reference number <span>Optional</span></label><input id="case" name="case" maxlength="200" placeholder="If you have one"></div>
+          </div>
+          <button class="button button-submit" id="generate" type="submit">Prepare my draft</button>
+          <p class="form-disclaimer">AI can make mistakes. Check every detail before sending. This is not legal advice.</p>
+          <div class="draft-result" id="result" role="status" aria-live="polite" hidden></div>
+        </form>
+      </section>
+
+      <section class="about-section section-wrap" id="about">
+        <div><h2>Confirm details before your visit.</h2></div>
+        <p>These checklists are a starting point, not an official source. Requirements may differ between offices and can change. Please confirm documents, fees, and procedures with the relevant government office.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="/" aria-label="Sahayak home">
+        <span class="brand-mark" aria-hidden="true">स</span>
+        <span class="brand-name">Sahayak<span>Service guide for Nepal</span></span>
+      </a>
+      <p>Confirm local requirements before you visit.</p>
+      <span class="footer-year">© Sahayak</span>
+    </footer>
+
+    <div class="modal" id="modal" hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+        <button class="modal-close" type="button" aria-label="Close checklist">×</button>
+        <div id="modalbody"></div>
+      </section>
+    </div>
+    <script>window.TASKS = {{ tasks|tojson }};</script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

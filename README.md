@@ -1,24 +1,61 @@
 # Sahayak
 
-A Flask guide for common official tasks in Nepal, with practical document checklists and Gemini powered formal letter drafts.
+Sahayak is a practical guide to common government services in Nepal. Visitors can
+search service checklists, keep track of documents in their browser, and prepare
+an editable Nepali formal-letter draft.
 
-## Run locally (PowerShell)
+Checklists are starting points, not official instructions. Requirements vary and
+can change; confirm documents, fees, and procedures with the relevant office.
+AI-generated letters can be inaccurate and are not legal advice.
+
+## Run locally
+
+Requires Python 3.10 or later.
 
 ```powershell
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 Copy-Item .env.example .env
-# Open .env and replace the placeholder with your Gemini API key
+# Add a Gemini API key to .env to enable letter drafting.
 py app.py
 ```
 
-Open http://127.0.0.1:5000. Keep the Gemini key on the server; it is optional for checklists. The app reads `GEMINI_API_KEY` from `.env` locally. Task requirements vary and can change. Confirm documents, fees, and procedures with the relevant office. Generated letters are editable drafts, not legal advice; verify all details.
+Open <http://127.0.0.1:5000>. Service checklists work without an API key; letter
+drafting returns a setup message until `GEMINI_API_KEY` is configured. The key
+is used only by the Flask server and must never be added to browser code.
+
+Run the application tests with:
+
+```powershell
+py -m unittest discover -s tests -v
+```
 
 ## Deploy to Vercel
 
-1. Push this project to a Git repository and import it into Vercel, or deploy with the Vercel CLI (`vercel`).
-2. Set `GEMINI_API_KEY` in the Vercel project settings under **Environment Variables** for the environments where you want letter drafting enabled. Do not commit a real key or expose it in browser code.
-3. Redeploy after changing environment variables. The site and checklists work without the key; letter drafting returns a setup message until it is configured.
+1. Import the repository into Vercel or deploy it with the Vercel CLI.
+2. Set `GEMINI_API_KEY` in the Vercel project's **Environment Variables** for
+   each environment where letter drafting should be enabled.
+3. Optionally set `GEMINI_MODEL` and `GEMINI_FALLBACK_MODEL` to select the
+   primary and fallback Gemini models. The defaults are
+   `gemini-3.5-flash-lite` and `gemini-3.8-flash`.
+4. Deploy or redeploy after changing environment variables.
+5. Check the deployment's `/health` endpoint; it returns a small JSON status
+   response without exposing configuration or secrets.
 
-The root `app.py` exports the Flask `app` instance for Vercel's Python runtime. Browser assets are served from `public/` through Vercel's static file hosting. Letter drafting defaults to the fast `gemini-3.5-flash-lite` model, with `gemini-3.8-flash` as a fallback for unavailable or temporarily overloaded primary requests. Override these using `GEMINI_MODEL` and `GEMINI_FALLBACK_MODEL` if needed.
+Vercel serves the static assets from `public/` and runs the Flask application
+from `app.py`. The checklists do not depend on Gemini. The draft endpoint
+validates required fields and input lengths, and the request body is size
+limited. For production use of a public AI endpoint, configure rate limiting or
+abuse protection in the hosting layer and set appropriate Gemini API quotas.
+
+## Environment variables
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | For letter drafting | Server-side Gemini API credential |
+| `GEMINI_MODEL` | No | Primary text-generation model |
+| `GEMINI_FALLBACK_MODEL` | No | Model used for retryable primary-model errors |
+| `FLASK_DEBUG` | No | Set to `1` for local development only |
+
+Keep `.env` local. Do not commit credentials or expose them in static assets.
